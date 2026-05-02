@@ -5,9 +5,8 @@
   "scripts": {
     "dev": "next --turbo -p 3001",
     "lint": "eslint",
-    "prebuild": "prisma migrate deploy && prisma generate",
+    "prebuild": "prisma generate && prisma migrate deploy && prisma db seed",
     "build": "next build",
-    "postbuild": "prisma db seed",
     "start": "next start"
   },
   "dependencies": {
@@ -32,6 +31,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.2.4",
     "prisma": "^7.8.0",
+    "tsx": "^4.21.0",
     "typescript": "^5"
   }
 }

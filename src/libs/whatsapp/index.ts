@@ -38,11 +38,11 @@ async function getSocket() {
         if (connection === "close") {
           switch ((lastDisconnect?.error as Boom)?.output?.statusCode) {
             case DisconnectReason.restartRequired:
-              resolve(getSocket());
+              setTimeout(() => resolve(getSocket()), 100);
               break;
             case DisconnectReason.loggedOut:
               auth.state.keys.clear?.();
-              resolve(getSocket());
+              reject(lastDisconnect?.error);
               break;
             default:
               reject(lastDisconnect?.error);
@@ -56,6 +56,11 @@ async function getSocket() {
       },
     );
   });
+}
+
+export async function initSocket() {
+  const socket = await getSocket();
+  socket.end(undefined);
 }
 
 export async function sendMessage(
